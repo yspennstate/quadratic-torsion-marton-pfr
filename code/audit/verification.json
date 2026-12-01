@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "pfr_cases": 40394,
+  "exact_symbolic_identities": 436,
+  "prime_powers": 333,
+  "covering_pairs": 6073,
+  "covering_sets": 1411,
+  "safe_decimal_bounds": {
+    "C_d(3)": "24.6777",
+    "C_sigma(4)": "57.3594"
+  },
+  "scope_counterexample": "exact Z/4Z laws checked; missing qG=0 fails"
+}

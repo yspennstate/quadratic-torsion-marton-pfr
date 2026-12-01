@@ -1,0 +1,80 @@
+{
+  "probabilities": "exact Fractions",
+  "counting_checks": "exact integers/Fractions",
+  "entropy_bounds": "65-digit evaluation, not a universal proof",
+  "results": [
+    {
+      "group": "Z_2^1",
+      "all_nonempty_sets": 3,
+      "subgroups": 2,
+      "K_equals_1_sets": 3,
+      "set_subgroup_pairs": 6,
+      "failures": []
+    },
+    {
+      "group": "Z_3^1",
+      "all_nonempty_sets": 7,
+      "subgroups": 2,
+      "K_equals_1_sets": 4,
+      "set_subgroup_pairs": 14,
+      "failures": []
+    },
+    {
+      "group": "Z_4^1",
+      "all_nonempty_sets": 15,
+      "subgroups": 3,
+      "K_equals_1_sets": 7,
+      "set_subgroup_pairs": 45,
+      "failures": []
+    },
+    {
+      "group": "Z_5^1",
+      "all_nonempty_sets": 31,
+      "subgroups": 2,
+      "K_equals_1_sets": 6,
+      "set_subgroup_pairs": 62,
+      "failures": []
+    },
+    {
+      "group": "Z_6^1",
+      "all_nonempty_sets": 63,
+      "subgroups": 4,
+      "K_equals_1_sets": 12,
+      "set_subgroup_pairs": 252,
+      "failures": []
+    },
+    {
+      "group": "Z_8^1",
+      "all_nonempty_sets": 255,
+      "subgroups": 4,
+      "K_equals_1_sets": 15,
+      "set_subgroup_pairs": 1020,
+      "failures": []
+    },
+    {
+      "group": "Z_9^1",
+      "all_nonempty_sets": 511,
+      "subgroups": 3,
+      "K_equals_1_sets": 13,
+      "set_subgroup_pairs": 1533,
+      "failures": []
+    },
+    {
+      "group": "Z_2^2",
+      "all_nonempty_sets": 15,
+      "subgroups": 5,
+      "K_equals_1_sets": 11,
+      "set_subgroup_pairs": 75,
+      "failures": []
+    },
+    {
+      "group": "Z_3^2",
+      "all_nonempty_sets": 511,
+      "subgroups": 6,
+      "K_equals_1_sets": 22,
+      "set_subgroup_pairs": 3066,
+      "failures": []
+    }
+  ],
+  "elapsed_seconds": 10.03965973854065
+}

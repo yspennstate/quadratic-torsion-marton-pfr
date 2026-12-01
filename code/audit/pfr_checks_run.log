@@ -1,0 +1,19 @@
+group complete 2 1
+group complete 3 1
+group complete 4 1
+group complete 5 1
+group complete 6 1
+group complete 8 1
+group complete 9 1
+group complete 12 1
+group complete 2 2
+group complete 3 2
+array complete 2 exact states 16
+array complete 3 exact states 1728
+array complete 3 exact states 19683
+array complete 4 exact states 65536
+{
+  "checks": 40394,
+  "failures": 0,
+  "seconds": 594.5363969802856
+}

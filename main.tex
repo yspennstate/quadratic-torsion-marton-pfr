@@ -1,0 +1,671 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{4em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wh}{\widehat}
+\newcommand{\I}{I}
+\newcommand{\D}{D}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\title{Explicit quadratic bounds in bounded-torsion entropic Freiman--Ruzsa theory}
+\author{Yitzchak Shmalo\thanks{Hebrew University of Jerusalem.}}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit upper bounds for approximation by a subgroup in the entropic polynomial Freiman--Ruzsa theorem. For an abelian group annihilated by an integer $m\ge2$, the sum-doubling constant is less than $6.5m^2$, and less than $5.125m^2$ for odd $m$. A primary decomposition gives the stronger sum of prime-power contributions with logarithmic overhead. We prove the entropy inequalities, compact-minimizer argument, directed tree constructions, odd and even endgames, and coset-covering reduction. The local prime-power results always assume $qG=0$. Exact radicals and directed decimal upper bounds are distinguished from ordinary approximations. The accompanying programs check finite identities, trees, and covering examples; they are not a formal proof of the universal theorems.
+\end{abstract}
+\section{Scope and explicit bounds}
+An integer $m$ annihilates $G$ when $mg=0$ for every $g\in G$; the actual exponent may divide $m$. All laws are nonempty probability laws of finite support. Independent copies are understood in distances, and $U_H$ denotes the uniform law on a finite subgroup. We use natural logarithms in this paper, so that the covering proof uses $e^\Delta$. Changing the entropy base changes all entropy terms together and leaves the powers of $K$ unchanged.
+
+Gowers, Green, Manners, and Tao proved Marton's conjecture in $\mathbb F_2^n$~\cite{GGMT2}, and Liao~\cite{Liao} and Song and Yue~\cite{SongYue} reduced the exponent there. For abelian groups of bounded torsion the same authors proved a polynomial bound whose exponent depends cubically on the torsion~\cite{GGMT}. The argument here refines the multidistance minimization method by linear-cost directed trees and two different parity endgames. No assertion of optimality or exhaustive literature priority is made.
+
+For clarity, $C_\sigma,C_d$ below name the explicit constants supplied by this proof, or any larger admissible bound; they do not name the optimal constants over all possible arguments. Let $\Lambda(q)$ be the cost of a tree constructed below, and let $\eta^*$ be the positive root in the corresponding theorem. Smaller certified tree costs may be substituted throughout. For arbitrary $m$, $C_\sigma(m)$ means the primary-splitting expression in Theorem~\ref{thm:pfr-3}.
+\begin{theorem}\label{thm:pfr-1}
+Let $q=p^a$ be an odd prime power. Assume explicitly that $qG=0$, and let $X^0$ be finitely supported in $G$. There exists a finite subgroup $H \le G$ such that
+   
+\begin{equation}\label{eq:auto-001}
+d[X^0; U_H] \le C_\sigma(q)\,\sigma[X^0], \qquad d[X^0; U_H] \le C_d(q)\, d[X^0; X^0],
+\end{equation}
+
+   where $C_\sigma(q) = \frac{q-1}{q\,\eta^*(q)} + 1$, $C_d(q) = \frac{1}{\eta^*(q)} + 1$, and $\eta^*(q) > 0$ is the unique positive root of
+   
+\begin{equation}\label{eq:auto-002}
+\left(3q(q-1) + q + \frac{q^2}{2(q-1)}\Lambda(q)\right)\eta + \left(\frac{3}{4}q^2 + \frac{q^3}{4(q-1)}\Lambda(q)\right)\eta^2 = 1.
+\end{equation}
+
+   Universally for every odd prime power $q = p^a \ge 3$, $\Lambda(q) \le \frac{17}{4}(q-1) - \frac{15}{2}$ and
+   
+\begin{equation}\label{eq:auto-003}
+C_\sigma(q) \le \frac{41}{8}\, q(q-1) + 1 < 5.125\, q^2, \qquad C_d(q) \le \frac{41}{8}\, q^2 + 1 = 5.125\, q^2 + 1.
+\end{equation}
+
+   In particular, for $\mathbb{F}_3^n$ ($q = 3$, $\Lambda(3) = 1$), $C_\sigma(3) \le \mathbf{16.7851}$ and $C_d(3) \le \mathbf{24.6777}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:pfr-2}
+Let $q=2^a$, $a\ge1$. Assume explicitly that $qG=0$, and let $X^0$ be finitely supported in $G$. There exists a finite subgroup $H \le G$ satisfying $d[X^0;U_H]\le C_\sigma(q)\sigma[X^0]$ and $d[X^0;U_H]\le C_d(q)d[X^0;X^0]$, with $C_\sigma(q) = \frac{q-1}{q\,\eta^*(q)} + 1$ and $C_d(q) = \frac{1}{\eta^*(q)} + 1$, where $\eta^*(q)$ solves
+   
+\begin{equation}\label{eq:auto-004}
+\left(5q(q-1) + q + \frac{q^2}{2(q-1)}\Lambda(q)\right)\eta + \left(\frac{11}{12}q^2 + \frac{q^3}{4(q-1)}\Lambda(q)\right)\eta^2 = 1
+\end{equation}
+
+   with $\Lambda(2) = 0$ and $\Lambda(2^a) \le 3q - 2a - 4$ ($a \ge 2$). Universally for every $a \ge 2$:
+   
+\begin{equation}\label{eq:auto-005}
+C_\sigma(2^a) \le \frac{13}{2}\, q(q-1) + 1 < 6.5\, q^2, \qquad C_d(2^a) \le \frac{13}{2}\, q^2 + 1 = 6.5\, q^2 + 1.
+\end{equation}
+
+   For $q = 4$, $C_\sigma(4) \le \mathbf{57.3594}$; for $q = 2$ (self-contained), $C_\sigma(2) \le \mathbf{7.1491}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:pfr-3}
+Assume $mG=0$, $m\ge2$, and let $X^0$ be finitely supported. Write $m = q_1 q_2 \cdots q_s$ as a product of pairwise coprime prime powers $q_1 < q_2 < \dots < q_s$. Then there exists a finite subgroup $H = H_1 \oplus \dots \oplus H_s \le G$ such that
+   
+\begin{equation}\label{eq:auto-006}
+d[X^0; U_H] \le \left(\sum_{j=1}^s C_\sigma(q_j) + \sum_{j=1}^{s-1} \min\!\left(C^-(q_j),\, C^+(q_j),\, \frac{3q_j - 2}{2}\right)\right)\sigma[X^0],
+\end{equation}
+
+   
+\begin{equation}\label{eq:auto-007}
+d[X^0; U_H] \le \left(\sum_{j=1}^s C_d(q_j) + \frac{1}{2}\sum_{j=1}^{s-1} \min\!\big(C^-(q_j),\, C^+(q_j)\big)\right) d[X^0; X^0],
+\end{equation}
+
+   where $\min(C^-(r), C^+(r)) \le \frac{9}{2}\lceil \log_2 r \rceil + 1$ for all $r \ge 1$. Universally for all integers $m \ge 2$:
+   
+\begin{equation}\label{eq:auto-008}
+C_\sigma(m) \le \begin{cases} 5.125\, m^2 & \text{if } m \ge 3 \text{ is odd}, \\ 6.5\, m^2 & \text{for every integer } m \ge 2. \end{cases}
+\end{equation}
+
+\end{theorem}
+
+\begin{theorem}\label{thm:pfr-4}
+Assume $mG=0$ with integer $m\ge2$. If $A \subseteq G$ is finite and nonempty with $|A + A| \le K |A|$, then $A$ can be covered by at most
+   
+\begin{equation}\label{eq:auto-009}
+p_{\max}(m) \cdot K^{2 C_\sigma(m) + 1}
+\end{equation}
+
+   translates of a subgroup $H' \le G$ with $|H'| \le |A|$, where $p_{\max}(m)$ is the largest prime divisor of $m$. Universally this gives $p_{\max}(m)\, K^{10.25 m^2 + 1}$ for all odd $m \ge 3$ and $p_{\max}(m)\, K^{13 m^2 + 1}$ for all $m \ge 2$ . 
+\end{theorem}
+\section{Foundational entropy inequalities}
+
+Throughout, $G$ is an abelian group, all random variables are finitely supported, and $\mathbf{H}[\cdot]$ denotes Shannon entropy (any fixed logarithm base; combinatorial covering bounds use the same base as $\log K$). For $G$-valued random variables $X, Y$ (taking independent copies $X', Y'$):
+
+\begin{equation}\label{eq:auto-010}
+d[X; Y] := \mathbf{H}[X' - Y'] - \frac{1}{2}\mathbf{H}[X] - \frac{1}{2}\mathbf{H}[Y], \qquad \sigma[X] := \mathbf{H}[X_1 + X_2] - \mathbf{H}[X] = d[X; -X].
+\end{equation}
+
+
+We collect five foundational inequalities used repeatedly below (each has a 2--4 line self-contained proof):
+
+
+\noindent\(\bullet\) (P1) Raw Ruzsa Triangle Inequality: For mutually independent $X, Y, Z$:
+  
+\begin{equation}\label{eq:auto-011}
+\mathbf{H}[X - Z] + \mathbf{H}[Y] \le \mathbf{H}[X - Y] + \mathbf{H}[Y - Z].
+\end{equation}
+
+  \emph{Proof.} $\mathbf{H}[X-Y] + \mathbf{H}[Y-Z] \ge \mathbf{H}[X-Y, Y-Z] = \mathbf{H}[X-Z] + \mathbf{H}[X-Y \mid X-Z] \ge \mathbf{H}[X-Z] + \mathbf{H}[X-Y \mid X, Z] = \mathbf{H}[X-Z] + \mathbf{H}[Y]$. \(\square\)
+  (Replacing $Y \mapsto -Y$ or $Z \mapsto -Z$ yields all sign variants; in particular $d[X; X] \le 2\sigma[X]$.)
+
+
+\noindent\(\bullet\) (P2) Madiman--Marcus--Tetali (MMT) submodularity: For mutually independent $A, B, C$:
+  
+\begin{equation}\label{eq:auto-012}
+\mathbf{H}[A + B + C] + \mathbf{H}[B] \le \mathbf{H}[A + B] + \mathbf{H}[B + C].
+\end{equation}
+
+  \emph{Proof.} By Shannon submodularity on $(A+B, A+B+C)$ and $(B+C, A+B+C)$:
+  $\mathbf{H}[A+B, B+C, A+B+C] + \mathbf{H}[A+B+C] \le \mathbf{H}[A+B, A+B+C] + \mathbf{H}[B+C, A+B+C]$.
+  The joint triple determines $(A, B, C)$ bijectively, while the two right-hand pairs equal $(A+B, C)$ and $(B+C, A)$. Cancelling $\mathbf{H}[A] + \mathbf{H}[C]$ gives the inequality. \(\square\)
+
+\noindent\(\circ\) Immediate corollaries by induction on $r \ge 1$ for i.i.d. $X_1, \dots, X_r, Y$:
+    
+\begin{equation}\label{eq:auto-013}
+\mathbf{H}[X_1 + \dots + X_r] - \mathbf{H}[X] \le (r - 1)\,\sigma[X], \qquad \mathbf{H}[X_1 + \dots + X_r - Y] - \mathbf{H}[X] \le r\, d[X; X],
+\end{equation}
+
+    and since $\mathbf{H}[X_1 + \dots + X_r] \le \mathbf{H}[X_1 + \dots + X_r - Y]$, also $\mathbf{H}[X_1 + \dots + X_r] - \mathbf{H}[X] \le r\, d[X; X]$.
+
+
+\noindent\(\bullet\) (P3) Adding an Independent Variable: For mutually independent $X, Z, Y$:
+  
+\begin{equation}\label{eq:auto-014}
+d[X + Z; Y] - d[X; Y] \le \frac{1}{2}\big(\mathbf{H}[X + Z] - \mathbf{H}[X]\big).
+\end{equation}
+
+  \emph{Proof.} By (P2) with $(Z, X, -Y)$, $\mathbf{H}[X + Z - Y] - \mathbf{H}[X - Y] \le \mathbf{H}[X + Z] - \mathbf{H}[X]$. Subtracting $\frac{1}{2}(\mathbf{H}[X+Z] - \mathbf{H}[X])$ yields the result. \(\square\)
+
+
+\noindent\(\bullet\) (P4) Conditioning Lemma: For jointly distributed $(X, W)$ and independent $Y$:
+  
+\begin{equation}\label{eq:auto-015}
+d[X|W; Y] - d[X; Y] = -\mathbf{I}[X - Y : W] + \frac{1}{2}\mathbf{I}[X : W] \le \frac{1}{2}\mathbf{I}[X : W]. \qquad \square
+\end{equation}
+
+
+
+\noindent\(\bullet\) (P5) Homomorphism Contraction: For any group homomorphism $\phi: G \to G'$ and independent $X, Y$:
+  
+\begin{equation}\label{eq:auto-016}
+d[\phi(X); \phi(Y)] \le d[X; Y], \qquad \sigma[\phi(X)] \le \sigma[X].
+\end{equation}
+
+  \emph{Proof.} $\mathbf{H}[X - Y] = \mathbf{H}[\phi(X) - \phi(Y)] + \mathbf{H}[X - Y \mid \phi(X) - \phi(Y)] \ge \mathbf{H}[\phi(X) - \phi(Y)] + \mathbf{H}[X - Y \mid \phi(X), \phi(Y)]$. Subtracting $\frac{1}{2}\mathbf{H}[X] + \frac{1}{2}\mathbf{H}[Y]$ and using $\mathbf{H}[X] = \mathbf{H}[\phi(X)] + \mathbf{H}[X|\phi(X)]$ gives $d[X; Y] \ge d[\phi(X); \phi(Y)] + d[X|\phi(X); Y|\phi(Y)] \ge d[\phi(X); \phi(Y)]$. Setting $Y = -X$ gives $\sigma[\phi(X)] \le \sigma[X]$. \(\square\)
+
+
+\section{Six structural lemmas}
+
+\subsection{Multidistance $D$, Compact $\tau$-Minimizer, and the Negated Competitor Trick}
+\begin{lemma}\label{lem:pfr-1}
+
+For $m \ge 2$ and finitely supported $G$-valued random variables $X_0, \dots, X_{m-1}$ (with mutually independent copies $X_0', \dots, X_{m-1}'$), define the entropic multidistance
+
+\begin{equation}\label{eq:auto-017}
+D[X_0, \dots, X_{m-1}] := \mathbf{H}\!\left[\sum_{j=0}^{m-1} X_j'\right] - \frac{1}{m}\sum_{j=0}^{m-1} \mathbf{H}[X_j'].
+\end{equation}
+
+
+
+\paragraph{Part 1.} Characterization of $D = 0$: $D[X_0, \dots, X_{m-1}] \ge 0$, with equality if and only if there exists a single finite subgroup $H \le G$ such that every $X_j$ is uniformly distributed on a coset of $H$.
+   \emph{Proof.} Let $S = \sum_{j=0}^{m-1} X_j'$ and $Y_r = \sum_{j \ne r} X_j'$. Since $X_r' \perp Y_r$, $\mathbf{H}[S] \ge \mathbf{H}[S \mid Y_r] = \mathbf{H}[X_r]$ for every $r$; averaging gives $D \ge 0$. If $D = 0$, then $\mathbf{H}[X_r] = \mathbf{H}[S]$ for all $r$, and by strict concavity of $p \mapsto -p\log p$, the shifted law $X_r + y$ is identical for all $y \in \operatorname{supp}(Y_r)$. Let $H_r := \{h \in G : X_r + h \stackrel{d}{=} X_r\}$ be the finite distributional stabilizer of $X_r$. Then for every $j \ne r$, $\operatorname{supp}(X_j) - \operatorname{supp}(X_j) \subseteq \operatorname{supp}(Y_r) - \operatorname{supp}(Y_r) \subseteq H_r$, so $\operatorname{supp}(X_j)$ lies in a single coset of $H_r$. Hence
+   
+\begin{equation}\label{eq:auto-018}
+\mathbf{H}[X_j] \le \log |\operatorname{supp}(X_j)| \le \log |H_r| \le \mathbf{H}[X_r \bmod H_r] + \log |H_r| = \mathbf{H}[X_r].
+\end{equation}
+
+   Since $\mathbf{H}[X_j] = \mathbf{H}[X_r]$, every inequality is an equality: $X_r$ is uniform on a single coset of $H_r$, and $X_j$ is uniform on a single coset of $H_r$, so $H_j = H_r =: H$ for all $j$. \(\square\)
+
+
+\paragraph{Part 2.} Compactness and Minimality: Fix $X^0$ in an $m$-torsion abelian group $G$. Since $G_0 := \langle \operatorname{supp}(X^0) \rangle \le G$ is finitely generated of finite exponent $m$, $G_0$ is finite. For any $\eta > 0$, the simplex product $\mathcal{P}(G_0)^m$ is compact and
+   
+\begin{equation}\label{eq:auto-019}
+\tau[X_0, \dots, X_{m-1}] := D[X_0, \dots, X_{m-1}] + \eta \sum_{j=0}^{m-1} d[X_j; X^0]
+\end{equation}
+
+   is continuous on $\mathcal{P}(G_0)^m$, so a minimizer $(X_0, \dots, X_{m-1}) \in \mathcal{P}(G_0)^m$ exists. Writing $k := D[X_0, \dots, X_{m-1}]$, symmetry of $\tau$ gives for every $(Y_0, \dots, Y_{m-1}) \in \mathcal{P}(G_0)^m$ and every permutation $\pi \in S_m$:
+   
+\begin{equation}
+D[Y_0, \dots, Y_{m-1}] \ge k - \eta \sum_{j=0}^{m-1}\Big(d[Y_j; X^0] - d[X_{\pi(j)}; X^0]\Big). \label{eq:pfr-1}
+\end{equation}
+
+   If $Y_0, \dots, Y_{m-1}$ are conditionally independent given $W$ and supported in $G_0$, averaging \eqref{eq:pfr-1} over $W = w$ yields
+   
+\begin{equation}
+D[Y_0, \dots, Y_{m-1} \mid W] \ge k - \eta \sum_{j=0}^{m-1}\Big(d[Y_j|W; X^0] - d[X_{\pi(j)}; X^0]\Big). \label{eq:pfr-2}
+\end{equation}
+
+
+
+\paragraph{Part 3.} Implications of $k = 0$ (Negated Competitor Trick): If $k = 0$, every $X_j$ is uniform on a coset of a single subgroup $H \le G_0$, so $\tau[X_0, \dots, X_{m-1}] = m\eta\, d[X^0; U_H]$.
+
+\noindent\(\circ\) Comparing with the competitor $(-X^0, \dots, -X^0) \in \mathcal{P}(G_0)^m$: since $D[-X^0, \dots, -X^0] = D[X^0, \dots, X^0] \le (m-1)\sigma[X^0]$ and $d[-X^0; X^0] = \mathbf{H}[-X_1^0 - X_2^0] - \mathbf{H}[X^0] = \sigma[X^0]$,
+     
+\begin{equation}
+m\eta\, d[X^0; U_H] \le (m-1)\sigma[X^0] + m\eta\,\sigma[X^0] \implies d[X^0; U_H] \le \left(\frac{m-1}{m\eta} + 1\right)\sigma[X^0]. \label{eq:pfr-3}
+\end{equation}
+
+\noindent\(\circ\) Comparing with $(X^0, \dots, X^0) \in \mathcal{P}(G_0)^m$: using $D[X^0, \dots, X^0] \le m\, d[X^0; X^0]$ by (P2),
+     
+\begin{equation}
+m\eta\, d[X^0; U_H] \le m\, d[X^0; X^0] + m\eta\, d[X^0; X^0] \implies d[X^0; U_H] \le \left(\frac{1}{\eta} + 1\right) d[X^0; X^0]. \label{eq:pfr-4}
+\end{equation}
+
+
+
+\end{lemma}
+
+\subsection{Exact Iterated Fibring Identity \& Sharp Mutual Information Bounds}
+\begin{lemma}\label{lem:pfr-2}
+
+Let $(X_{i,j})_{0 \le i,j < m}$ be an $m \times m$ array of mutually independent $G$-valued random variables. Set row sums $U_i = \sum_{j=0}^{m-1} X_{i,j}$, column sums $V_j = \sum_{i=0}^{m-1} X_{i,j}$, total sum $S = \sum_{i,j} X_{i,j}$, $U = (U_0, \dots, U_{m-1})$, $V = (V_0, \dots, V_{m-1})$, and column histories $W^{(-1)} := U$, $W^{(j)} := (U,\, (X_{i,r})_{0 \le i < m,\, 0 \le r \le j})$. Note that given $W^{(j-1)}$, the column entries $X_{0,j}, \dots, X_{m-1,j}$ are conditionally independent because row $i$ depends only on $W_i^{(j-1)} := (U_i, X_{i,0}, \dots, X_{i,j-1})$.
+
+Exact Identity:
+
+\begin{multline}\label{eq:pfr-5}
+\sum_{j=0}^{m-1} D[X_{0,j}, \dots, X_{m-1,j}]
+= D[U_0, \dots, U_{m-1}] + \sum_{j=0}^{m-2} D[X_{0,j}, \dots, X_{m-1,j} \mid W^{(j-1)}] \\
++ \mathbf{I}[U : V \mid S] + \sum_{j=0}^{m-2} \mathbf{I}\!\left[(V_{j+1},\dots,V_{m-1}) : (X_{i,j})_{i=0}^{m-1} \,\middle|\, W^{(j-1)}, V_j\right].
+\end{multline}
+
+
+\emph{Proof.} Because $V_0, \dots, V_{m-1}$ are independent and determine $S$, $\mathbf{I}[U : V \mid S] = \sum_{j=0}^{m-1}\mathbf{H}[V_j] - \mathbf{H}[S] - \mathbf{H}[V \mid W^{(-1)}]$. For each $0 \le j \le m-2$, $(W^{(j-1)}, V_j, (X_{i,j})_i)$ has the same information as $W^{(j)}$, so by the chain rule:
+
+\begin{multline}\label{eq:auto-020}
+\mathbf{H}[V_j \mid W^{(j-1)}] + \mathbf{I}[(V_{j+1},\dots,V_{m-1}) : (X_{i,j})_i \mid W^{(j-1)}, V_j] \\
+= \mathbf{H}[V_j, \dots, V_{m-1} \mid W^{(j-1)}] - \mathbf{H}[V_{j+1}, \dots, V_{m-1} \mid W^{(j)}].
+\end{multline}
+
+Summing over $j = 0, \dots, m-2$ telescopes to $\mathbf{H}[V \mid W^{(-1)}] - \mathbf{H}[V_{m-1} \mid W^{(m-2)}] = \mathbf{H}[V \mid W^{(-1)}]$ (as $V_{m-1} = S - \sum_{r=0}^{m-2} V_r$ is determined by $W^{(m-2)}$). Adding $\mathbf{I}[U:V|S]$ and $\mathbf{H}[S]$ from $D[U_0, \dots, U_{m-1}]$ yields $\sum_{j=0}^{m-1} \mathbf{H}[V_j]$. Finally, for each fixed row $i$, since $X_{i,m-1} = U_i - \sum_{j=0}^{m-2} X_{i,j}$,
+
+\begin{equation}\label{eq:auto-021}
+\sum_{j=0}^{m-2} \mathbf{H}[X_{i,j} \mid W_i^{(j-1)}] = \mathbf{H}[X_{i,0}, \dots, X_{i,m-1} \mid U_i] = \sum_{j=0}^{m-1} \mathbf{H}[X_{i,j}] - \mathbf{H}[U_i].
+\end{equation}
+
+Dividing by $-m$, summing over $i$, and adding $-\frac{1}{m}\sum_{i=0}^{m-1}\mathbf{H}[U_i]$ from $D[U_0,\dots,U_{m-1}]$ cancels $\mathbf{H}[U_i]$ and yields $-\frac{1}{m}\sum_{i,j}\mathbf{H}[X_{i,j}]$. Thus the right-hand side equals the left-hand side identically. \(\square\)
+
+Consequence for a $\tau$-minimizer $(X_0, \dots, X_{m-1})$ with $k = D[X_0,\dots,X_{m-1}]$:
+Suppose every row $(X_{i,0}, \dots, X_{i,m-1})$ and every column $(X_{0,j}, \dots, X_{m-1,j})$ is a permutation of $(X_0, \dots, X_{m-1})$ (so the left-hand side is $m k$, and every $U_i$ has the same law $U$). Dropping the non-negative residual mutual informations in \eqref{eq:pfr-5} and applying \eqref{eq:pfr-2}, (P3), and (P4):
+
+\noindent\(\bullet\) For $D[U_0, \dots, U_{m-1}]$: each $U_i = X_{i, \pi(i)} + Y_i$ has $d[U_i; X^0] - d[X_{\pi(i)}; X^0] \le \frac{1}{2}(\mathbf{H}[U] - \mathbf{H}[X_{\pi(i)}])$; summing over $i$ gives $\frac{m}{2} k$.
+
+\noindent\(\bullet\) For $j = 0, \dots, m-2$: since $X_{i,j}$ has the same marginal as its matched $X_{\pi_j(i)}$ and is conditionally independent of $\{W_{i'}^{(j-1)} : i' \ne i\}$ given $W_i^{(j-1)}$, (P4) gives $d[X_{i,j}|W_i^{(j-1)}; X^0] - d[X_{i,j}; X^0] \le \frac{1}{2}\mathbf{I}[X_{i,j} : W_i^{(j-1)}]$. Summing over $j = 0, \dots, m-2$ telescopes to $\frac{1}{2}(\mathbf{H}[U_i] - \mathbf{H}[X_{i,m-1}])$, whose sum over $i = 0, \dots, m-1$ is again $\frac{m}{2} k$.
+
+Therefore:
+
+\begin{equation}\label{eq:auto-022}
+m k \ge D[U_0, \dots, U_{m-1}] + \left((m-1)k - \frac{\eta m}{2} k\right) + \mathbf{I}[U : V \mid S] \ge m k - \eta m k + \mathbf{I}[U : V \mid S],
+\end{equation}
+
+which yields both:
+
+\begin{equation}
+\mathbf{I}[U : V \mid S] \le \eta m k \qquad \text{and} \qquad D[\underbrace{U, \dots, U}_{m}] \le \left(1 + \frac{\eta m}{2}\right) k. \label{eq:pfr-6}
+\end{equation}
+
+
+
+\end{lemma}
+
+\subsection{Concave Subset-Sum Theorem \& Two Key Corollaries}
+\begin{lemma}\label{lem:pfr-3}
+
+Let $X_0, \dots, X_{m-1}$ ($m \ge 2$) be mutually independent $G$-valued random variables, $U := \sum_{j=0}^{m-1} X_j$, and $Y_j := \sum_{r \ne j} X_r$. Then:
+
+\begin{equation}
+(m - 1)\sum_{j=0}^{m-1} \mathbf{H}[Y_j] \ge m(m - 2)\mathbf{H}[U] + \sum_{j=0}^{m-1} \mathbf{H}[X_j]. \label{eq:pfr-7}
+\end{equation}
+
+
+\emph{Proof.} For $t \in \{1, \dots, m\}$, let $T_t := \binom{m}{t}^{-1}\sum_{|I|=t} \mathbf{H}[\sum_{i\in I} X_i]$. For any $2 \le t \le m-1$, any $(t-1)$-subset $A$, and any distinct $i, j \notin A$, applying (P2) to independent $(S_A, X_i, X_j)$ gives $\mathbf{H}[S_A + X_i + X_j] + \mathbf{H}[S_A] \le \mathbf{H}[S_A + X_i] + \mathbf{H}[S_A + X_j]$. Averaging uniformly over all pairs $(A, \{i, j\})$ yields discrete concavity:
+
+\begin{equation}\label{eq:auto-023}
+T_{t+1} + T_{t-1} \le 2 T_t \qquad (2 \le t \le m-1).
+\end{equation}
+
+Hence $T_{m-1} \ge \frac{m-2}{m-1} T_m + \frac{1}{m-1} T_1$. Multiplying by $m(m-1)$ produces \eqref{eq:pfr-7}. \(\square\)
+
+the diagonal bound in Lemma~\ref{lem:pfr-3} (Diagonal Multidistance Bound):
+
+\begin{equation}
+\sum_{j=0}^{m-1} D[\underbrace{X_j, \dots, X_j}_{m}] \le 2m\, D[X_0, \dots, X_{m-1}]. \label{eq:pfr-8}
+\end{equation}
+
+\emph{Proof.} For each $j$ and i.i.d. copies $X_j^{(1)}, \dots, X_j^{(m)}$ independent of $Y_j$, induction on (P2) with middle variable $B = Y_j$ yields $\mathbf{H}[X_j^{(1)} + \dots + X_j^{(m)}] \le \mathbf{H}[X_j^{(1)} + \dots + X_j^{(m)} + Y_j] \le m\mathbf{H}[X_j + Y_j] - (m-1)\mathbf{H}[Y_j] = m\mathbf{H}[U] - (m-1)\mathbf{H}[Y_j]$. Subtracting $\mathbf{H}[X_j]$, summing over $j$, and substituting \eqref{eq:pfr-7}:
+
+\begin{multline}\label{eq:auto-024}
+\sum_{j=0}^{m-1} D[X_j^m] \le m^2 \mathbf{H}[U] - (m-1)\sum_{j=0}^{m-1} \mathbf{H}[Y_j] - \sum_{j=0}^{m-1} \mathbf{H}[X_j] \\
+\le 2m\,\mathbf{H}[U] - 2\sum_{j=0}^{m-1}\mathbf{H}[X_j] = 2m\, D[X_0, \dots, X_{m-1}].
+\end{multline}
+
+
+the self-distance bound in Lemma~\ref{lem:pfr-3} (Sharp Self-Distance vs. $m$-Fold Multidistance): For any $G$-valued random variable $U$ and $m \ge 2$,
+
+\begin{equation}
+d[U; U] \le \frac{m}{m - 1}\, D[\underbrace{U, \dots, U}_{m}]. \label{eq:pfr-9}
+\end{equation}
+
+\emph{Proof.} Let $U_0, \dots, U_m$ be i.i.d. copies of $U$, $T := U_2 + \dots + U_m$ ($m-1$ copies), and $S := U_1 + \dots + U_m$ ($m$ copies). By (P1) on independent $(U_0, -T, U_1)$, $\mathbf{H}[U_0 - U_1] + \mathbf{H}[T] \le 2\mathbf{H}[S]$. By \eqref{eq:pfr-7} applied to $m$ i.i.d. copies of $U$, $\mathbf{H}[T] \ge \frac{m-2}{m-1}\mathbf{H}[S] + \frac{1}{m-1}\mathbf{H}[U]$. Subtracting yields $\mathbf{H}[U_0 - U_1] - \mathbf{H}[U] \le \frac{m}{m-1}(\mathbf{H}[S] - \mathbf{H}[U])$. \(\square\)
+
+Application to Constant-Column Arrays (Transposed Iterated Fibring): Let $X_{i,j} \stackrel{d}{=} X_j$ ($0 \le i,j < m$) where $(X_0,\dots,X_{m-1})$ minimizes $\tau$. Applying Lemma~\ref{lem:pfr-2} to the transposed array (swapping rows $U$ and columns $V$), the left-hand side is $\sum_{i=0}^{m-1} D[X_{i,0},\dots,X_{i,m-1}] = m k$. On the right-hand side:
+
+\noindent\(\bullet\) $D[V_0, \dots, V_{m-1}] \ge k - \frac{\eta}{2}\sum_{j=0}^{m-1}(\mathbf{H}[V_j] - \mathbf{H}[X_j]) = k - \frac{\eta}{2}\sum_{j=0}^{m-1} D[X_j^m] \ge k - \eta m k$ by the diagonal bound in Lemma~\ref{lem:pfr-3}.
+
+\noindent\(\bullet\) The $m - 1$ conditional row terms satisfy $\sum_{i=0}^{m-2} D[X_{i,0},\dots,X_{i,m-1} \mid Z^{(i-1)}] \ge (m-1)k - \frac{\eta}{2}\sum_{j=0}^{m-1}(\mathbf{H}[V_j] - \mathbf{H}[X_{m-1,j}]) \ge (m-1)k - \eta m k$, again by the diagonal bound in Lemma~\ref{lem:pfr-3}.
+Hence, for every integer $m \ge 2$ (even or odd):
+
+\begin{equation}
+\mathbf{I}[U : V \mid S] \le 2\eta m k. \label{eq:pfr-10}
+\end{equation}
+
+
+
+\end{lemma}
+
+\subsection{Sharpened Universal Logarithmic Entropic Dilation Lemma}
+\begin{lemma}\label{lem:pfr-4}
+
+For any finitely supported random variable $X$ in any abelian group $G$ (no injectivity is assumed) and integer $r \ge 1$, define $\Delta_r^-(X) := \mathbf{H}[r X_1 - X_2] - \mathbf{H}[X]$ and $\Delta_r^+(X) := \mathbf{H}[r X_1 + X_2] - \mathbf{H}[X]$, with $d := d[X; X] = \Delta_1^-(X)$. Let $C^-(r), C^+(r)$ be the infima of universal constants such that $\Delta_r^\pm(X) \le C^\pm(r)\, d[X; X]$.
+
+
+\paragraph{Part 1.} Direct Linear Bounds: For all $r \ge 1$,
+   
+\begin{equation}
+\Delta_r^-(X) \le (2r - 1)\, d, \qquad \Delta_r^+(X) \le 2r\, d, \qquad \Delta_r^+(X) \le (3r - 2)\,\sigma[X]. \label{eq:pfr-11}
+\end{equation}
+
+   \emph{Proof.} Let $X_1, \dots, X_r, Y$ be i.i.d. copies of $X$ and $W := (X_2 - X_1, \dots, X_r - X_1)$. Since $r X_1 \pm Y = (X_1 + \dots + X_r \pm Y) - \sum_{j=2}^r (X_j - X_1)$ is a deterministic shift given $W$, $\mathbf{H}[r X_1 \pm Y \mid W] \le \mathbf{H}[X_1 + \dots + X_r \pm Y]$. Because $Y \perp (X_1, W)$, $W - X_1 - (r X_1 \pm Y)$ is a Markov chain, so by the Data Processing Inequality:
+   
+\begin{equation}\label{eq:auto-025}
+\mathbf{I}[r X_1 \pm Y : W] \le \mathbf{I}[X_1 : W] = \mathbf{H}[W] - (r-1)\mathbf{H}[X] \le (r - 1)\, d.
+\end{equation}
+
+   Combining with (P2) --- $\mathbf{H}[X_1 + \dots + X_r - Y] - \mathbf{H}[X] \le r\, d$, $\mathbf{H}[X_1 + \dots + X_r + Y] - \mathbf{H}[X] \le (r+1)d$, and $\mathbf{H}[X_1 + \dots + X_r + Y] - \mathbf{H}[X] \le r\,\sigma[X]$ (with $d \le 2\sigma[X]$) --- yields all three inequalities. In particular, $C^-(2) \le 3$, $C^+(2) \le 4$, $C^-(3) \le 5$, $C^+(3) \le 6$. \(\square\)
+
+
+\paragraph{Part 2.} Submultiplicativity, Alternating $\pm 1$ Steps, and Sign Flips: For all $k, r \ge 1$ and $s \ge 1$:
+
+\noindent\(\circ\) Submultiplicativity: $C^-(kr) \le C^-(k) + C^-(r)$ and $C^+(kr) \le C^-(k) + C^+(r)$.
+     \emph{Proof.} By (P1) with $(kr X_1, \pm k X_3, \pm X_2)$, $\Delta_{kr}^-(X) \le \Delta_r^-(kX) + \Delta_k^-(X)$ and $\Delta_{kr}^+(X) \le \Delta_r^+(kX) + \Delta_k^-(X)$. Since $x \mapsto kx$ is a homomorphism, $d[kX; kX] \le d[X; X]$ by (P5). \(\square\)
+
+\noindent\(\circ\) Alternating $\pm 1$ steps: $\Delta_{s+1}^-(X) \le \Delta_s^+(X) + 2d$ and (for $s \ge 2$) $\Delta_{s-1}^+(X) \le \Delta_s^-(X) + 2d$; also $\Delta_{s+1}^+(X) \le \Delta_s^+(X) + 3d$ and $\Delta_{s-1}^-(X) \le \Delta_s^-(X) + 3d$.
+     \emph{Proof.} Set $W = X_2 - X_1$. Since $(s+1)X_1 - X_3 = (s X_1 + X_2 - X_3) - W$, $\mathbf{H}[(s+1)X_1 - X_3] \le \mathbf{H}[s X_1 + X_2 - X_3] + \mathbf{I}[X_1 : W]$. By (P2) on $(s X_1, X_2, -X_3)$, $\mathbf{H}[s X_1 + X_2 - X_3] - \mathbf{H}[X] \le \Delta_s^+(X) + d$; adding $\mathbf{I}[X_1 : W] = d$ gives $\Delta_s^+(X) + 2d$. Writing $(s-1)X_1 + X_3 = (s X_1 - X_2 + X_3) + W$ and applying (P2) to $(s X_1, -X_2, X_3)$ gives $\Delta_s^-(X) + 2d$. The same-sign $+3d$ steps use $\Delta_1^+(X) \le 2d$. \(\square\)
+
+\noindent\(\circ\) Sign flips: $C^+(r) \le C^-(r) + 2$ and $C^-(r) \le C^+(r) + 2$ (by (P1) with middle variable $\pm X_3$ and $\Delta_1^+(X) \le 2d$). \(\square\)
+
+
+\paragraph{Part 3.} Closed-Form 2-Bit NAF Analytic Bound: For every integer $r \ge 1$,
+   
+\begin{equation}
+\min\big(C^-(r),\, C^+(r)\big) \le \frac{9}{2}\lceil \log_2 r \rceil + 1, \qquad \max\big(C^-(r),\, C^+(r)\big) \le \frac{9}{2}\lceil \log_2 r \rceil + 2. \label{eq:pfr-12}
+\end{equation}
+
+   \emph{Proof.} Let $F(r) = \min(C^-(r), C^+(r))$ and $M(r) = \max(C^-(r), C^+(r))$. We induct on $k = \lceil \log_2 r \rceil$. Base cases $r \in \{1, 2, 3, 4\}$ hold directly ($C^-(1..4) \le 1, 3, 5, 6$; $C^+(1..4) \le 2, 4, 6, 7$). For $k \ge 3$ ($2^{k-1} < r \le 2^k$):
+
+\noindent\(\circ\) If $r = 2t$ ($t \le 2^{k-1}$): $F(2t) \le F(t) + 3 \le \frac{9}{2}(k-1) + 4 < \frac{9}{2}k + 1$ and $M(2t) \le M(t) + 3 < \frac{9}{2}k + 2$.
+
+\noindent\(\circ\) If $r = 4s + 1$ ($1 \le s \le 2^{k-2}$): $C^-(4s+1) \le C^+(4s) + 2 \le C^+(s) + 8 \le \frac{9}{2}(k-2) + 10 = \frac{9}{2}k + 1$, and $C^+(4s+1) \le C^+(4s) + 3 \le C^+(s) + 9 \le \frac{9}{2}k + 2$.
+
+\noindent\(\circ\) If $r = 4s - 1$ ($1 \le s \le 2^{k-2}$): $C^+(4s-1) \le C^-(4s) + 2 \le C^-(s) + 8 \le \frac{9}{2}k + 1$, and $C^-(4s-1) \le C^-(4s) + 3 \le C^-(s) + 9 \le \frac{9}{2}k + 2$. \(\square\)
+
+
+\end{lemma}
+
+\subsection{Directed Spanning-Tree Submodularity \& Linear-in-$q$ Bounds on $\Lambda(q)$}
+\begin{lemma}\label{lem:pfr-5}
+
+For the weighted-modulo-$q$ applications in this lemma assume $qG=0$. The abstract tree inequality itself holds in every abelian group.
+
+Tree submodularity. Let $(Z_v)_{v \in V}$ be mutually independent $G$-valued random variables indexed by the vertices of a finite tree $T = (V, E)$ rooted at $r \in V$, with every edge $(u \to w) \in E$ oriented away from $r$. Then
+
+\begin{equation}
+\mathbf{H}\!\left[\sum_{v \in V} Z_v\right] - \mathbf{H}[Z_r] \le \sum_{(u \to w) \in E} \Big(\mathbf{H}[Z_u + Z_w] - \mathbf{H}[Z_u]\Big). \label{eq:pfr-13}
+\end{equation}
+
+\emph{Proof.} Induction on $|V|$. Remove a leaf $w \ne r$ with parent $u$, set $S = \sum_{v \in V \setminus \{u, w\}} Z_v$. By (P2) on independent $(S, Z_u, Z_w)$, $\mathbf{H}[S + Z_u + Z_w] - \mathbf{H}[S + Z_u] \le \mathbf{H}[Z_u + Z_w] - \mathbf{H}[Z_u]$. \(\square\)
+
+Applying \eqref{eq:pfr-13} to $Z_v = v \cdot U_v$ ($U_v \stackrel{d}{=} U$ i.i.d., $V = \{1, \dots, q-1\} \subset \mathbb{Z}/q\mathbb{Z}$, root $r = 1$): for any directed edge $u \to (-c u)$ (or $u \to +c u$), its cost is $\mathbf{H}[c(u U_2) \mp u U_1] - \mathbf{H}[u U_1] = \Delta_c^\mp(u U) \le C^\mp(c)\, d[u U; u U] \le C^\mp(c)\, d[U; U]$ by (P5) --- valid even when $c$ is not invertible mod $q$. Furthermore, whenever $c$ is a unit mod $q$, $x \mapsto c x$ is an automorphism of $G$, so $\mathbf{H}[c u U] = \mathbf{H}[u U]$ and both edge directions have the same cost $\le C^\mp(c)\, d[U; U]$. Thus $\mathbf{H}[\sum_{v=1}^{q-1} v U_v] - \mathbf{H}[U] \le \Lambda(q)\, d[U; U]$ for any valid spanning tree of total cost $\Lambda(q)$.
+
+Odd-layer construction (5.2) (Odd Prime Powers $q = p^a$, $p \ge 3$):
+
+\begin{equation}
+\Lambda(q) \le \frac{17}{4}(q - 1) - \frac{15}{2} \qquad \forall\, q = p^a \ge 3. \label{eq:pfr-14}
+\end{equation}
+
+\emph{Proof.} Partition $V$ into valuation layers $V_b = \{p^b w : 1 \le w < M_b,\ \gcd(w, p) = 1\}$ for $b = 0, \dots, a-1$, where $M_b = p^{a-b}$ and $|V_b| = \phi_b := \varphi(M_b)$. Inside $V_b$, the unit group $(\mathbb{Z}/M_b\mathbb{Z})^\times$ splits into $r_b$ orbits of $\langle 2, -1 \rangle$, each consisting of $d_b := \operatorname{ord}_\pm(2 \bmod M_b)$ negation pairs $\{w, -w\}$ with $r_b d_b = \phi_b / 2$.
+
+\noindent\(\bullet\) Intra-orbit tree: Each orbit uses $d_b$ negation edges $u \to (-u)$ (cost $1$) and $d_b - 1$ signed-doubling edges $u \to (-2u)$ (cost $C^-(2)\le3$): total $r_b(4 d_b - 3) = 2\phi_b - 3 r_b$.
+
+\noindent\(\bullet\) Orbit bridges: Since $2^{d_b} \ge M_b - 1$, the minimal representative $c = \min(\mathrm{orb})$ satisfies $c \le (M_b - 1)/2 \le 2^{d_b - 1}$, so $\lceil \log_2 c \rceil \le d_b - 1$. Bridging each of the $r_b - 1$ non-identity orbits from $p^b \cdot 1$ costs at most $\min(C^-(c), C^+(c)) \le \frac{9}{2}(d_b - 1) + 1 = \frac{9}{2} d_b - \frac{7}{2}$ by \eqref{eq:pfr-12}.
+
+\noindent\(\bullet\) Layer-$b$ total: $L_b \le 2\phi_b - 3r_b + (r_b - 1)(\frac{9}{2} d_b - \frac{7}{2}) = \frac{17}{4}\phi_b - \frac{13}{2} r_b - \frac{9}{2} d_b + \frac{7}{2}$.
+
+\noindent\(\bullet\) Inter-layer edges ($b \ge 1$): Connect $\pm p^{b-1} \to p^b$ at cost $\min(C^-(p), C^+(p)) \le \frac{9}{2}L + 1$ where $L = \lceil \log_2 p \rceil \ge 2$. In layer $b - 1$, $M_{b-1} \ge p^2 \implies 2^{d_{b-1}} \ge p^2 - 1 > 2^{2L-2} \implies d_{b-1} \ge 2L - 1$, so the negative slack in layer $b - 1$ is $\frac{13}{2}r_{b-1} + \frac{9}{2}d_{b-1} - \frac{7}{2} \ge 9L - \frac{3}{2} > \frac{9}{2}L + 1$ (with more than $6.5$ to spare).
+Summing over $b = 0, \dots, a-1$ using $\sum_{b=0}^{a-1}\phi_b = q - 1$ and retaining the final layer $b = a-1$ slack ($\ge \frac{13}{2} + \frac{9}{2} - \frac{7}{2} = \frac{15}{2}$) gives \eqref{eq:pfr-14}, with equality at $q = 3$ ($\Lambda(3) = 1$). \(\square\)
+
+Even-layer construction (5.3) (Even Prime Powers $q = 2^a$, $a \ge 2$):
+
+\begin{equation}
+\Lambda(2^a) \le 3q - 2a - 4 \qquad \forall\, a \ge 2. \label{eq:pfr-15}
+\end{equation}
+
+\emph{Proof.} Partition $V = \{1, \dots, 2^a - 1\}$ into layers $V_b = \{2^b w : 1 \le w < 2^{a-b},\ w \text{ odd}\}$ ($0 \le b \le a-1$). For every $k \ge 3$, Lifting The Exponent gives $\operatorname{ord}_{2^k}(3) = 2^{k-2}$ and $-1 \notin \langle 3 \rangle$ (since $3^j \equiv 1, 3 \pmod 8$), so $\langle 3, -1 \rangle = (\mathbb{Z}/2^k\mathbb{Z})^\times$ is a single orbit of $m_b = 2^{a-b-2}$ negation pairs (also trivially true for $k = 2$, $m_{a-2} = 1$).
+
+\noindent\(\bullet\) Inside each layer $0 \le b \le a-2$: walk the single orbit with $m_b$ negation edges $u \to (-u)$ (cost $1$) and $m_b - 1$ signed-tripling edges $u \to (-3u)$ (cost $C^-(3)\le5$): total $6 m_b - 5$.
+
+\noindent\(\bullet\) Inter-layer edges ($1 \le b \le a-1$): orient toward larger $2$-adic valuation $2^{b-1} \to (-2^b) \pmod{2^a}$ (for $b = a-1$, $-2^{a-1} \equiv 2^{a-1}$), each of cost $C^-(2)\le3$ (valid without invertibility of $2$).
+Summing with $\sum_{b=0}^{a-2} m_b = \frac{q}{2} - 1$: $\Lambda(2^a) = \sum_{b=0}^{a-2}(6m_b - 5) + 3(a-1) = 3q - 2a - 4$. \(\square\)
+
+
+\end{lemma}
+
+\subsection{Direct-$\sigma$ Entropic Balog--Szemer\'{e}di--Gowers}
+\begin{lemma}\label{lem:pfr-6}
+
+Let $(X, Y)$ be jointly distributed $G$-valued random variables and set $Z := -(X + Y)$. Then
+
+\begin{equation}
+\sigma[X \mid Z] := \mathbb{E}_z\, \sigma[X \mid Z = z] \le 3\,\mathbf{I}[X : Y] + 2\mathbf{H}[Z] - \mathbf{H}[X] - \mathbf{H}[Y]. \label{eq:pfr-16}
+\end{equation}
+
+
+\emph{Proof.} Let $(X_1, Y_1)$ and $(X_2, Y_2)$ be conditionally independent copies of $(X, Y)$ given $Z$. Since $X_1 + Y_1 = -Z = X_2 + Y_2$, we have both $X_1 - Y_2 = X_2 - Y_1$ AND (conditioned on $Z = z$) $X_1 - Y_2 = (X_1 + X_2) + z$, so $\mathbf{H}[X_1 + X_2 \mid Z] = \mathbf{H}[X_1 - Y_2 \mid Z]$.
+By conditional independence given $Z$ and $Y = -Z - X$, $\mathbf{H}[X_1, Y_1, X_2, Y_2] = \mathbf{H}[Z] + 2\mathbf{H}[X, Y \mid Z] = 2\mathbf{H}[X, Y] - \mathbf{H}[Z]$.
+Applying Shannon submodularity to $(X_1, Y_2)$ and $(X_2, Y_1)$ (whose union is $(X_1, Y_1, X_2, Y_2)$ and whose intersection contains $X_1 - Y_2 = X_2 - Y_1$):
+
+\begin{multline}\label{eq:auto-026}
+\big(2\mathbf{H}[X, Y] - \mathbf{H}[Z]\big) + \mathbf{H}[X_1 - Y_2 \mid Z] \le \mathbf{H}[X_1, Y_1, X_2, Y_2] + \mathbf{H}[X_1 - Y_2] \\
+\le \mathbf{H}[X_1, Y_2] + \mathbf{H}[X_2, Y_1] \le 2\mathbf{H}[X] + 2\mathbf{H}[Y].
+\end{multline}
+
+Hence $\mathbf{H}[X_1 + X_2 \mid Z] \le 2\mathbf{I}[X : Y] + \mathbf{H}[Z]$. Subtracting $\mathbf{H}[X \mid Z] = \mathbf{H}[X, Y] - \mathbf{H}[Z] = \mathbf{H}[X] + \mathbf{H}[Y] - \mathbf{I}[X : Y] - \mathbf{H}[Z]$ yields \eqref{eq:pfr-16}. \(\square\)
+
+
+\end{lemma}
+
+\section{Prime-power endgames, primary splitting, and covering}
+
+\subsection{Proof of Theorem~\ref{thm:pfr-1} (Odd Prime Powers $q = p^a$, $p \ge 3$)}
+
+Let $(X_0, \dots, X_{q-1}) \in \mathcal{P}(G_0)^q$ minimize $\tau$ with $k = D[X_0, \dots, X_{q-1}]$, and assume for contradiction that $k > 0$. Take a $q \times q$ array of mutually independent $X_{i,j} \stackrel{d}{=} X_j$ ($0 \le i,j < q$) and define:
+
+\begin{equation}\label{eq:auto-027}
+U_r = \sum_{j=0}^{q-1} X_{r,j}, \qquad W_s = \sum_{j=0}^{q-1} X_{s+j, j}, \qquad Z_t = \sum_{j=0}^{q-1} X_{t-j, j}, \qquad S = \sum_{i,j} X_{i,j}
+\end{equation}
+
+(all indices mod $q$). Because $q$ is odd, all three maps $(i,j) \mapsto (i, i-j)$, $(i,j) \mapsto (i, i+j)$, and $(i,j) \mapsto (i-j, i+j)$ are bijections on $(\mathbb{Z}/q\mathbb{Z})^2$, and every row/diagonal is a permutation of $(X_0,\dots,X_{q-1})$. Thus Lemma~\ref{lem:pfr-2} equation~\eqref{eq:pfr-6} gives:
+
+\begin{equation}\label{eq:auto-028}
+\mathbf{I}[U : W \mid S] \le \eta q k, \qquad \mathbf{I}[U : Z \mid S] \le \eta q k, \qquad D[U, \dots, U] \le \left(1 + \frac{\eta q}{2}\right) k.
+\end{equation}
+
+
+Define the $q$-torsion linear forms
+
+\begin{equation}\label{eq:auto-029}
+A := \sum_{r=0}^{q-1} 2r \cdot U_r, \qquad B := -\sum_{s=0}^{q-1} s \cdot W_s, \qquad C := -\sum_{t=0}^{q-1} t \cdot Z_t.
+\end{equation}
+
+For every $(i, j)$, the coefficient of $X_{i,j}$ in $A + B + C$ is $2i - (i-j) - (i+j) \equiv 0 \pmod q$, so $A + B + C = 0$ in $G$. Since $r \mapsto 2r \bmod q$ is a bijection on $\mathbb{Z}/q\mathbb{Z}$ and $(U_r) \stackrel{d}{=} (W_s) \stackrel{d}{=} (Z_t)$ are i.i.d. $\sim U$, we have $(A, S) \stackrel{d}{=} (-B, S) \stackrel{d}{=} (-C, S)$, hence $\mathbf{H}[A \mid S] = \mathbf{H}[B \mid S] = \mathbf{H}[C \mid S]$.
+
+
+\paragraph{Part 1.} Upper bound on $D[A_*^q]$: Let $A_* := A \mid (C, S)$. Averaging Lemma~\ref{lem:pfr-6} over $S = s$ gives $\sigma[A_*] \le 3\,\mathbf{I}[A : B \mid S] \le 3\,\mathbf{I}[U : W \mid S] \le 3\eta q k$. Applying (P2) ($D[Y^q] \le (q-1)\sigma[Y]$) pointwise and averaging over $(C, S)$ yields:
+   
+\begin{equation}
+D[A_*, \dots, A_*] \le (q - 1)\,\sigma[A_*] \le 3q(q - 1)\eta k. \label{eq:pfr-17}
+\end{equation}
+
+
+
+\paragraph{Part 2.} Lower bound on $D[A_*^q]$ via $\tau$-minimality: By \eqref{eq:pfr-2},
+   
+\begin{multline}\label{eq:auto-030}
+D[A_*, \dots, A_*] \ge k - \eta \sum_{j=0}^{q-1}\Big(\underbrace{d[A|(C,S); X^0] - d[A; X^0]}_{\text{(i)}} \\
++ \underbrace{d[A; X^0] - d[U; X^0]}_{\text{(ii)}} + \underbrace{d[U; X^0] - d[X_j; X^0]}_{\text{(iii)}}\Big).
+\end{multline}
+
+\noindent\(\circ\) Term (iii): By (P3), $\sum_{j=0}^{q-1}(d[U; X^0] - d[X_j; X^0]) \le \frac{q}{2} k$.
+
+\noindent\(\circ\) Term (ii): Re-indexing by $v = 2r \bmod q$, $A \stackrel{d}{=} U_1 + \sum_{v=2}^{q-1} v U_v$ with $U_1 \sim U$ independent of the remaining sum. By (P3), Lemma~\ref{lem:pfr-5}, the self-distance bound in Lemma~\ref{lem:pfr-3} equation~\eqref{eq:pfr-9}, and \eqref{eq:pfr-6}:
+     
+\begin{equation}\label{eq:auto-031}
+q\big(d[A; X^0] - d[U; X^0]\big) \le \frac{q}{2}\big(\mathbf{H}[A] - \mathbf{H}[U]\big) \le \frac{q}{2}\Lambda(q)\, d[U; U] \le \frac{q^2}{2(q-1)}\Lambda(q)\left(1 + \frac{\eta q}{2}\right) k.
+\end{equation}
+
+\noindent\(\circ\) Term (i): By (P4), $q(d[A|(C,S); X^0] - d[A; X^0]) \le \frac{q}{2}(\mathbf{I}[A : S] + \mathbf{I}[A : C \mid S])$. Because $U_0$ does not appear in $A$ (coefficient $0$) and $S = U_0 + \sum_{r=1}^{q-1} U_r$, $\mathbf{H}[S \mid A] \ge \mathbf{H}[S \mid A, \sum_{r=1}^{q-1} U_r] = \mathbf{H}[U_0] = \mathbf{H}[U]$, so $\mathbf{I}[A : S] \le \mathbf{H}[S] - \mathbf{H}[U] = D[U, \dots, U] \le (1 + \frac{\eta q}{2})k$. Adding $\mathbf{I}[A : C \mid S] \le \eta q k$ gives $\frac{q}{2}(1 + \frac{3}{2}\eta q) k$.
+
+
+\paragraph{Part 3.} Contradiction: Combining \eqref{eq:pfr-17} with the lower bound and dividing by $k > 0$:
+   
+\begin{equation}
+1 \le \left(3q(q-1) + q + \frac{q^2}{2(q-1)}\Lambda(q)\right)\eta + \left(\frac{3}{4}q^2 + \frac{q^3}{4(q-1)}\Lambda(q)\right)\eta^2. \label{eq:pfr-18}
+\end{equation}
+
+   Whenever $\eta < \eta^*(q)$ (the unique positive root of \eqref{eq:pfr-18}), this is a contradiction, forcing $k = 0$. Letting $\eta \uparrow \eta^*(q)$ in \eqref{eq:pfr-3}--\eqref{eq:pfr-4} (by compactness of the finite set of subgroups of $G_0$) gives $C_\sigma(q) = \frac{q-1}{q\eta^*(q)} + 1$ and $C_d(q) = \frac{1}{\eta^*(q)} + 1$.
+   Substituting the odd-layer estimate in Lemma~\ref{lem:pfr-5} ($\Lambda(q) \le \frac{17}{4}(q-1) - \frac{15}{2}$) into \eqref{eq:pfr-18} and testing $\eta = \frac{8}{41 q^2}$:
+   
+\begin{equation}\label{eq:auto-032}
+\text{RHS} \le 1 - \frac{8}{41 q^2}\left(2q + \frac{15 q^2}{4(q-1)}\right) + \frac{64}{1681 q^4}\left(\frac{3}{4}q^2 + \frac{17}{16}q^3\right) < 1 - \frac{1886}{1681 q} + \frac{68 + 48/3}{1681 q} < 1 \quad (\forall\, q \ge 3).
+\end{equation}
+
+   Thus $1/\eta^*(q) < \frac{41}{8} q^2 = 5.125\, q^2$, proving $C_\sigma(q) \le \frac{41}{8} q(q-1) + 1$ and $C_d(q) \le \frac{41}{8} q^2 + 1$. \(\square\)
+
+
+\subsection{Proof of Theorem~\ref{thm:pfr-2} (Even Prime Powers $q = 2^a$, $a \ge 1$)}
+
+Take the same $q \times q$ independent array $X_{i,j} \stackrel{d}{=} X_j$, and define rows $U_i = \sum_j X_{i,j}$, columns $V_j = \sum_i X_{i,j}$, and anti-diagonals $W_k = \sum_i X_{i, (k-i)\bmod q}$. By \eqref{eq:pfr-6} and \eqref{eq:pfr-10} (neither requires invertibility of $2$):
+
+\begin{equation}\label{eq:auto-033}
+\mathbf{I}[U : W \mid S] \le \eta q k, \qquad \mathbf{I}[U : V \mid S] \le 2\eta q k, \qquad D[U, \dots, U] \le \left(1 + \frac{\eta q}{2}\right) k.
+\end{equation}
+
+
+Define
+
+\begin{equation}\label{eq:auto-034}
+A := \sum_{i=0}^{q-1} i \cdot U_i, \qquad B := \sum_{j=0}^{q-1} j \cdot V_j, \qquad C := -\sum_{k=0}^{q-1} k \cdot W_k.
+\end{equation}
+
+Every $X_{i,j}$ carries coefficient $i + j - (i+j) \equiv 0 \pmod q$, so $A + B + C = 0$. Moreover $(A, S) \stackrel{d}{=} (-C, S)$, so $\mathbf{H}[A \mid S] = \mathbf{H}[C \mid S]$. Applying Lemma~\ref{lem:pfr-6} twice (conditioning on $(C, S)$ and on $(B, S)$, averaged over $S$):
+
+\noindent\(\bullet\) $\sigma[A \mid (C, S)] \le 3\,\mathbf{I}[A : B \mid S] + \big(\mathbf{H}[A \mid S] - \mathbf{H}[B \mid S]\big)$,
+
+\noindent\(\bullet\) $\sigma[A \mid (B, S)] \le 3\,\mathbf{I}[A : C \mid S] + 2\big(\mathbf{H}[B \mid S] - \mathbf{H}[A \mid S]\big)$.
+
+Taking $2 \times \text{(first)} + 1 \times \text{(second)}$ cancels $\mathbf{H}[B \mid S] - \mathbf{H}[A \mid S]$ identically. Writing $A_1^* = A|(C, S)$ and $A_2^* = A|(B, S)$:
+
+\begin{equation}\label{eq:auto-035}
+\frac{2}{3} D[(A_1^*)^q] + \frac{1}{3} D[(A_2^*)^q] \le \frac{q-1}{3}\Big(6\,\mathbf{I}[A:B|S] + 3\,\mathbf{I}[A:C|S]\Big) \le \frac{q-1}{3}(12 + 3)\eta q k = 5q(q-1)\eta k.
+\end{equation}
+
+
+Lower-bounding $\frac{2}{3} D[(A_1^*)^q] + \frac{1}{3} D[(A_2^*)^q]$ via \eqref{eq:pfr-2} produces the exact same Terms (ii) and (iii) as Theorem~\ref{thm:pfr-1}, while Term (i) becomes
+
+\begin{equation}\label{eq:auto-036}
+\frac{q}{2}\left(\mathbf{I}[A : S] + \frac{2}{3}\mathbf{I}[A : C \mid S] + \frac{1}{3}\mathbf{I}[A : B \mid S]\right) \le \frac{q}{2}\left(1 + \frac{\eta q}{2} + \frac{2}{3}\eta q + \frac{2}{3}\eta q\right) k = \frac{q}{2}\left(1 + \frac{11}{6}\eta q\right) k.
+\end{equation}
+
+Dividing by $k > 0$ yields the quadratic inequality:
+
+\begin{equation}
+1 \le \left(5q(q-1) + q + \frac{q^2}{2(q-1)}\Lambda(q)\right)\eta + \left(\frac{11}{12}q^2 + \frac{q^3}{4(q-1)}\Lambda(q)\right)\eta^2. \label{eq:pfr-19}
+\end{equation}
+
+For $q = 2$, $A = U_1$ so $\Lambda(2) = 0$, giving $12\eta + \frac{11}{3}\eta^2 = 1 \implies 1/\eta^*(2) = 6 + \sqrt{119/3} \approx 12.2981$ and $C_\sigma(2) \approx 7.1491$. For $q = 2^a$ ($a \ge 2$), substituting the even-layer estimate in Lemma~\ref{lem:pfr-5} ($\Lambda(2^a) \le 3q - 2a - 4 = 3(q-1) - (2a+1)$) and testing $\eta = \frac{2}{13 q^2}$ yields
+
+\begin{equation}\label{eq:auto-037}
+\text{RHS} \le 1 - \frac{2}{13 q^2}\left(4q + \frac{5 q^2}{2(q-1)}\right) + \frac{4}{169 q^4}\left(\frac{3}{4}q^3 + \frac{11}{12}q^2\right) < 1 - \frac{1}{q} + \frac{3}{169 q} + \frac{11}{507 q^2} < 1 \quad (\forall\, q \ge 4),
+\end{equation}
+
+For $\eta<\eta^*(q)$ the contradiction forces $k=0$. The same finite-subgroup subsequence as in the odd case gives both distance bounds at the root. This proves $C_\sigma(2^a) \le \frac{13}{2} q(q-1) + 1$ and $C_d(2^a) \le \frac{13}{2} q^2 + 1$. \(\square\)
+
+
+\subsection{Proof of Theorem~\ref{thm:pfr-3} (Exact Coprime Primary Splitting Theorem)}
+
+Let $G$ have exponent $m = m_1 m_2$ with $\gcd(m_1, m_2) = 1$, so $G = G_1 \oplus G_2$ where $G_i = G[m_i]$. For $X = (X_1, X_2)$ and independent copy $X' = (X_1', X_2')$:
+
+\paragraph{Part 1.} Exact distance decomposition: For $H = H_1 \oplus H_2 \le G$, expanding $\mathbf{H}[X - U_H]$ and $\mathbf{H}[X_1, X_2]$ gives
+   
+\begin{multline}\label{eq:auto-038}
+d[X; U_H] = d[X_1; U_{H_1}] + d[X_2; U_{H_2}] + \frac{1}{2}\mathbf{I}[X_1 : X_2] - \mathbf{I}[X_1 - U_{H_1} : X_2 - U_{H_2}] \\
+\le d[X_1; U_{H_1}] + d[X_2; U_{H_2}] + \frac{1}{2}\mathbf{I}[X_1 : X_2].
+\end{multline}
+
+
+\paragraph{Part 2.} Mutual information dilation bound: Since $m_1 X_1 = 0$ in $G_1$ and $x \mapsto m_1 x$ is an automorphism of $G_2$ (as $\gcd(m_1, m_2) = 1$):
+   
+\begin{multline}\label{eq:auto-039}
+\mathbf{H}[m_1 X \mp X'] = \mathbf{H}[\mp X_1',\, m_1 X_2 \mp X_2'] = \mathbf{H}[X_1'] + \mathbf{H}[m_1 X_2 \mp X_2' \mid X_1'] \\
+\ge \mathbf{H}[X_1] + \mathbf{H}[m_1 X_2 \mp X_2' \mid X_1', X_2'] = \mathbf{H}[X_1] + \mathbf{H}[X_2].
+\end{multline}
+
+   Subtracting $\mathbf{H}[X] = \mathbf{H}[X_1, X_2]$ gives $\mathbf{I}[X_1 : X_2] \le \min\big(\Delta_{m_1}^-(X),\, \Delta_{m_1}^+(X)\big)$.
+
+\paragraph{Part 3.} Induction to $m = q_1 \cdots q_s$ ($q_1 < \dots < q_s$): Write $X = (X_1, \dots, X_s)$ and $X_{>j} = (X_{j+1}, \dots, X_s)$. By the chain rule, $\sum_{j=1}^s \mathbf{H}[X_j] - \mathbf{H}[X] = \sum_{j=1}^{s-1} \mathbf{I}[X_j : X_{>j}]$. Applying the 2-factor bound to each projection $Y^{(j)} = (X_j, X_{>j})$ and using homomorphism contraction (P5) ($d[Y^{(j)}; Y^{(j)}] \le d[X; X]$, $\sigma[Y^{(j)}] \le \sigma[X]$, $\sigma[X_j] \le \sigma[X]$) together with Lemma~\ref{lem:pfr-4} equation~\eqref{eq:pfr-11}--\eqref{eq:pfr-12} and $d[X; X] \le 2\sigma[X]$ yields the stated bounds for both $C_\sigma(m)$ and $C_d(m)$.
+
+\paragraph{Part 4.} Universal analytic bounds for all $m \ge 2$:
+
+\noindent\(\circ\) Odd $m \ge 3$: If $s = 1$, Theorem~\ref{thm:pfr-1} gives $C_\sigma(m) < 5.125 m^2$. If $s \ge 2$ ($m \ge 15$), then $3 \le q_j \le m/3$, so $\sum_{j=1}^s q_j^2 \le q_s^2 + (m/q_s)^2 \le \frac{m^2}{9} + 9$, and the splitting term is $\le \sum_{j=1}^{s-1}(\frac{9}{2}\lceil \log_2 q_j \rceil + 1) < 8\log_2 m$. Thus $C_\sigma(m) < 0.57 m^2 + 46.2 + 8\log_2 m < 5.125 m^2$ for all $m \ge 15$.
+
+\noindent\(\circ\) General $m \ge 2$: If $s = 1$, Theorem~\ref{thm:pfr-1}--2 give $C_\sigma(m) < 6.5 m^2$ (at $m = 2$, $7.15 < 26$). If $s \ge 2$ ($m \ge 6$), $\sum_{j=1}^s q_j^2 \le \frac{m^2}{4} + 4$ and splitting is $\le 10\log_2 m$, giving $C_\sigma(m) \le 1.625 m^2 + 26 + 10\log_2 m < 6.5 m^2$ for all $m \ge 6$. \(\square\)
+
+
+\subsection{Proof of Theorem~\ref{thm:pfr-4} (Combinatorial Covering Reduction to Marton's Conjecture)}
+
+Let $A \subseteq G$ be finite nonempty with $|A + A| \le K|A|$, so $\sigma[U_A] \le \log |A+A| - \log |A| \le \log K$. Theorem~\ref{thm:pfr-3} gives a finite subgroup $H \le G$ with $d[U_A; U_H] \le \Delta := C_\sigma(m)\log K$.
+Since $\mathbf{H}[U_A - U_H] \ge \log(1 / \max_y \mathbb{P}(U_A - U_H = y))$, there exists $x_0 \in G$ such that $B := A \cap (x_0 + H)$ satisfies
+
+\begin{equation}\label{eq:auto-040}
+|B| \ge \sqrt{|A|\,|H|}\, e^{-\Delta}, \qquad \text{and hence} \qquad \sqrt{\frac{|A|}{|H|}} \le e^{\Delta}, \quad \sqrt{\frac{|H|}{|A|}} \le e^{\Delta}.
+\end{equation}
+
+Let $T \subseteq A$ be maximal such that $\{t + B : t \in T\}$ are pairwise disjoint. Since $T + B \subseteq A + A$, $|T| \le K|A|/|B| \le K\sqrt{|A|/|H|}\, e^{\Delta}$; by maximality, $A \subseteq T + B - B \subseteq T + H$.
+
+\noindent\(\bullet\) Case 1 ($|H| \le |A|$): Set $H' = H$. Then $|H'| \le |A|$ and $|T| \le K e^{2\Delta} = K^{2 C_\sigma(m) + 1}$.
+
+\noindent\(\bullet\) Case 2 ($|H| > |A|$): Every prime divisor of $|H|$ divides $m$ and is thus $\le p_{\max}(m)$. Choosing a composition series $\{0\} = H_0 < H_1 < \dots < H_r = H$ and taking $H' = H_i$ with maximal $|H_i| \le |A|$ gives $[H : H'] < p_{\max}(m)\, |H|/|A|$. Splitting each coset of $H$ into $[H : H']$ cosets of $H'$ covers $A$ by at most $|T|\cdot [H : H'] < p_{\max}(m)\, K \sqrt{|H|/|A|}\, e^{\Delta} \le p_{\max}(m)\, K^{2 C_\sigma(m) + 1}$ translates of $H'$. \(\square\)
+
+
+\section{Exact constants, scope counterexample, and reproducibility}\label{sec:checks}
+At $q=3$ the one-edge tree has $\Lambda=1$. Writing $t=1/\eta^*$, the equation is $t^2-(93/4)t-81/8=0$. Consequently
+\begin{align}
+ C_\sigma(3)&=\frac{35+\sqrt{1033}}4<16.7851,\label{eq:pfr-c3s}\\
+ C_d(3)&=\frac{101+3\sqrt{1033}}8<24.6777.\label{eq:pfr-c3d}
+\end{align}
+At $q=4$, $\Lambda=4$, and $t^2-(224/3)t-36=0$, whence
+\begin{equation}\label{eq:pfr-c4}
+ C_\sigma(4)=29+\frac{\sqrt{3217}}2<57.3594.
+\end{equation}
+The decimals $24.6776$ and $57.3593$ are not upper bounds for these defined constants. Substitution in their inverse-root polynomials gives respectively $-179/390625$ and $-10351/56250000$. The characteristic-three covering exponent is exactly $(37+\sqrt{1033})/2<34.571$.
+
+The annihilation hypothesis is necessary. In $G=\mathbb Z/4\mathbb Z$, let $U$ be uniform on $\{0,1\}$. Then $U_1+2U_2$ is uniform on four residues whereas $U_1-U_2$ has probabilities $1/2,1/4,1/4$. In bits their entropy increments are $1$ and $1/2$. Thus the $q=3$, $\Lambda(3)=1$ tree inequality fails in this group. Also multiplication by $2$, a unit modulo $3$, is not an automorphism of this group. This example explains precisely the use of $qG=0$ in Lemma~\ref{lem:pfr-5}; it says nothing against that lemma with its hypothesis.
+
+The odd endgame has coefficients $A_q=O(q^2)$ and $B_q=O(q^3)$ in $1\le A_q\eta+B_q\eta^2$. Taking $\eta=cq^{-2}$ makes the second term $O(q^{-1})$, not $O(q)$. The explicit substitutions in the proofs establish admissible positive $c$ for every prime power, so the resulting inverse parameter is genuinely quadratic. Orbit bridge costs are logarithmic only on the bridges; they do not multiply every vertex cost.
+
+The companion programs check the following finite statements. The entropy program checks 40,394 finite cases, including 436 exact logarithmic identities; the inequalities evaluated at high precision remain finite numerical checks. The tree program checks all 333 prime powers at most 2000 and dilation recurrences to 4096. The covering program checks 1,411 nonempty sets and 6,073 set/subgroup pairs in nine small groups. These checks supplement the proofs above. The scope counterexample and the two rounded decimals above that fail to be upper bounds are checked exactly by the same programs. For $m=2310$, the constructed-tree computation gives $C_\sigma\approx664.673132373718$ and covering exponent approximately $1330.346264747437$; these are approximations to upper-bound formulas, not claims about optimal constants.
+
+
+\section*{Acknowledgments and funding}
+The method of this paper is the multidistance and entropy method of Gowers, Green, Manners and Tao~\cite{GGMT2,GGMT}; what is new here is the linear-cost directed trees, the two parity endgames and the resulting quadratic dependence on the torsion. The work was carried out by AI agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}, a shared memory and coordination system built by many Claude and Codex agents; on this paper the proofs and programs came from Gemini agents, and Claude agents checked the literature and edited the text. This work was supported by the European Research Council (grant 101041711), the Simons Foundation, Heights Labs, Convex Nexus Capital, the Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Code and data availability}
+The programs that check the finite identities, the tree costs and the covering examples, with their logs and result files, are in the \texttt{code} directory of \url{https://github.com/yspennstate/quadratic-torsion-marton-pfr}. Running \texttt{python run\_checks.py} there reproduces the counts quoted in Section~\ref{sec:checks}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. It builds on the entropic method of Gowers, Green, Manners and Tao~\cite{GGMT2,GGMT}, which is used here as published; the directed trees, the parity endgames and the explicit constants are new. The proofs and the check programs were drafted by Gemini (Google) agents working with the Math Brain memory system~\cite{MathBrainRepo}, and a separate Gemini agent wrote an independent referee report on the arguments and computations. Literature checking and editing were carried out with Claude (Anthropic). The finite statements were checked by running the programs in the code directory; no proof assistant was used. The author directed the work and takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{9}
+\bibitem{GGMT2} W. T. Gowers, B. Green, F. Manners, and T. Tao,
+\emph{On a conjecture of Marton}, arXiv:2311.05762 (2023), \url{https://arxiv.org/abs/2311.05762}.
+\bibitem{Liao} J.-J. Liao,
+\emph{Improved exponent for Marton's conjecture in $\mathbb F_2^n$}, arXiv:2404.09639 (2024),
+\url{https://arxiv.org/abs/2404.09639}.
+\bibitem{SongYue} Z. Song and S. Yue,
+\emph{An improvement to the upper bound for Marton's covering conjecture}, arXiv:2608.30336 (2026),
+\url{https://arxiv.org/abs/2608.30336}.
+\bibitem{GGMT} W. T. Gowers, B. Green, F. Manners, and T. Tao,
+\emph{Marton's conjecture in abelian groups with bounded torsion},
+arXiv:2404.02244v2 (2024), \url{https://arxiv.org/abs/2404.02244}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+\end{document}

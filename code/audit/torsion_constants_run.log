@@ -1,0 +1,28 @@
+{
+  "benchmark_mismatches": [],
+  "composite_table_mismatches": [],
+  "rounding_findings": [
+    {
+      "claim": "C_d(3) <= 24.6776",
+      "root_test_argument": "29597/1250",
+      "exact_root_polynomial_value": "-179/390625",
+      "conclusion": "displayed rounded upper bound is below the exact defined constant"
+    },
+    {
+      "claim": "C_sigma(4) <= 57.3593",
+      "root_test_argument": "563593/7500",
+      "exact_root_polynomial_value": "-10351/56250000",
+      "conclusion": "displayed rounded upper bound is below the exact defined constant"
+    }
+  ],
+  "cost_relaxation_limit": 4096,
+  "cost_relaxation_rounds": 2,
+  "NAF_bound_failures": [],
+  "prime_powers_checked": 333,
+  "generic_tree_and_root_failures": [],
+  "MST_2_125_bound_failures": [],
+  "maximum_MST_cost_over_q_minus_one": "2.125",
+  "displayed_prime_power_table_mismatches": [],
+  "universal_composite_bound_failures": [],
+  "elapsed_seconds": 2.2440524101257324
+}

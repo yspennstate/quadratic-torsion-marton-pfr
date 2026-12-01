@@ -1,0 +1,153 @@
+{
+  "probabilities": "exact fractions.Fraction",
+  "identities": "exact rational coefficients of integer logarithms; small integers prime-factorized",
+  "inequalities": "65-digit evaluation; finite tests only",
+  "checks": {
+    "P1_triangle": {
+      "checks": 154,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "P2_submodularity": {
+      "checks": 154,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "P3_independent_addition": {
+      "checks": 154,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "d_le_2_sigma": {
+      "checks": 154,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L4_linear_minus": {
+      "checks": 4928,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L4_linear_plus": {
+      "checks": 4928,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L4_direct_sigma": {
+      "checks": 4928,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "P5_dilation_contraction": {
+      "checks": 4928,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L4_alternating_plus1": {
+      "checks": 4928,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L4_submultiplication": {
+      "checks": 4928,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L4_alternating_minus1": {
+      "checks": 4774,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L3_leave_one_out": {
+      "checks": 770,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L3_diagonal": {
+      "checks": 770,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L3_sharp_self": {
+      "checks": 770,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L3_subset_concavity": {
+      "checks": 1540,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "P5_quotient_contraction": {
+      "checks": 404,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "P5_sigma_contraction": {
+      "checks": 404,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "P4_conditioning_identity": {
+      "checks": 122,
+      "failures": 0,
+      "exact_symbolic": true
+    },
+    "L6_BSG_general": {
+      "checks": 160,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "T3_coprime_MI": {
+      "checks": 150,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "T3_exact_distance_decomposition": {
+      "checks": 300,
+      "failures": 0,
+      "exact_symbolic": true
+    },
+    "L2_residual_nonnegative": {
+      "checks": 16,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "L2_exact_fibring": {
+      "checks": 8,
+      "failures": 0,
+      "exact_symbolic": true
+    },
+    "endgame_equal_conditional_entropy_A_C": {
+      "checks": 4,
+      "failures": 0,
+      "exact_symbolic": true
+    },
+    "endgame_D_conditional": {
+      "checks": 8,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "endgame_even_BSG_cancellation": {
+      "checks": 2,
+      "failures": 0,
+      "minimum_slack_bits": "0.00066204956309047919866"
+    },
+    "endgame_I_A_S": {
+      "checks": 4,
+      "failures": 0,
+      "minimum_slack_bits": "0.0"
+    },
+    "endgame_equal_conditional_entropy_A_B": {
+      "checks": 2,
+      "failures": 0,
+      "exact_symbolic": true
+    },
+    "endgame_odd_BSG": {
+      "checks": 2,
+      "failures": 0,
+      "minimum_slack_bits": "1.7196866512856551925e-7"
+    }
+  },
+  "elapsed_seconds": 594.5363969802856
+}

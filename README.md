@@ -1,6 +1,6 @@
 # Explicit quadratic bounds in bounded-torsion entropic Freiman–Ruzsa theory
 
-Yitzchak Shmalo, Hebrew University of Jerusalem.
+Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem.
 
 ## Abstract
 
